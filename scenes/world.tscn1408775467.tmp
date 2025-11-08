@@ -1,0 +1,567 @@
+[gd_scene load_steps=73 format=3 uid="uid://b8rbj8kh3j8gx"]
+
+[ext_resource type="Script" uid="uid://bemt5fjt4upoe" path="res://scripts/enemy_ai.gd" id="1_71j4m"]
+[ext_resource type="Script" uid="uid://b7kx3qkxdl27c" path="res://scripts/state_machine.gd" id="2_7r4gi"]
+[ext_resource type="Texture2D" uid="uid://ie1g16uw1iiu" path="res://sprites/monsters/monster_sprites.png" id="2_qfnet"]
+[ext_resource type="PackedScene" uid="uid://uiqctgfrsfp7" path="res://scenes/fullplane.tscn" id="3_4wyf3"]
+[ext_resource type="Script" uid="uid://ca4w73ulnea6x" path="res://scripts/chasing_state.gd" id="3_w7kh3"]
+[ext_resource type="Script" uid="uid://bgoeg5dpl6r0t" path="res://scripts/dead_state.gd" id="4_e3hyu"]
+[ext_resource type="Script" uid="uid://cv072ttxhhpwa" path="res://scripts/patrol_state.gd" id="5_q5onr"]
+[ext_resource type="Script" uid="uid://81lypu83s1rk" path="res://scripts/intermediate_state.gd" id="6_jhx03"]
+[ext_resource type="Script" uid="uid://dsws0yarjbdtp" path="res://scripts/player_controller.gd" id="8_rup4s"]
+[ext_resource type="PackedScene" uid="uid://bs08olqti1nd8" path="res://system/interaction/player_interactor.tscn" id="9_4kbfs"]
+[ext_resource type="Script" uid="uid://cne7l5hcvl421" path="res://scripts/Footstep_manager.gd" id="10_f17e3"]
+[ext_resource type="Script" uid="uid://qfen5acfcjpt" path="res://scripts/projectile_enemy.gd" id="10_q5onr"]
+[ext_resource type="PackedScene" uid="uid://bw3h0e6856psf" path="res://scenes/projectile.tscn" id="11_jhx03"]
+[ext_resource type="AudioStream" uid="uid://dptryt3hkpap7" path="res://sounds/footstepoutside/of1.mp3" id="11_x2olw"]
+[ext_resource type="AudioStream" uid="uid://dnn2oqvm5lr25" path="res://sounds/footstepoutside/of2.mp3" id="12_817gm"]
+[ext_resource type="PackedScene" uid="uid://nt53an0ceusc" path="res://scenes/pick_up_gun.tscn" id="12_q5onr"]
+[ext_resource type="AudioStream" uid="uid://t6y83dqy5c2k" path="res://sounds/footstepoutside/of3.mp3" id="13_ggc52"]
+[ext_resource type="AudioStream" uid="uid://c54tnfpxcocmj" path="res://sounds/footstepoutside/of4.mp3" id="14_l8ah6"]
+[ext_resource type="AudioStream" uid="uid://06s1s3jjpheg" path="res://sounds/footstepoutside/of5.mp3" id="15_e75v4"]
+[ext_resource type="AudioStream" uid="uid://cwxgbnv5wphin" path="res://sounds/footstepoutside/of6.mp3" id="16_8u370"]
+[ext_resource type="AudioStream" uid="uid://cvjyupro55ehv" path="res://sounds/footstepoutside/of7.mp3" id="17_rga7q"]
+[ext_resource type="AudioStream" uid="uid://nl1kf28pxixt" path="res://sounds/footstepinside/if1.mp3" id="18_6oujy"]
+[ext_resource type="AudioStream" uid="uid://clvflwxy4lwnk" path="res://sounds/footstepinside/if2.mp3" id="19_hi6a0"]
+[ext_resource type="AudioStream" uid="uid://frxed03i34sm" path="res://sounds/footstepinside/if3.mp3" id="20_eo1xk"]
+[ext_resource type="AudioStream" uid="uid://bguqby7iwm7qo" path="res://sounds/footstepinside/if4.mp3" id="21_18clu"]
+[ext_resource type="AudioStream" uid="uid://dudyuvix0cb48" path="res://sounds/footstepinside/if5.mp3" id="22_4wdv8"]
+[ext_resource type="AudioStream" uid="uid://ctwotpgtapgih" path="res://sounds/footstepinside/if6.mp3" id="23_d46x8"]
+[ext_resource type="PackedScene" uid="uid://c4o6rj2javi8l" path="res://system/weapon_manager/player_hud/player_hud.tscn" id="25_x28ej"]
+[ext_resource type="PackedScene" uid="uid://dw3oqm31rgeww" path="res://system/weapon_manager/weapon_manager.tscn" id="30_1jxku"]
+[ext_resource type="Resource" uid="uid://dm1ner7xo1u7r" path="res://system/weapon_manager/test/pickup1.tres" id="30_4kbfs"]
+[ext_resource type="Resource" uid="uid://cmojxtc63caqp" path="res://system/weapon_manager/test/test1.tres" id="31_1dgkn"]
+[ext_resource type="Script" uid="uid://7fyr5tbl2ib5" path="res://system/weapon_manager/weapon_resource.gd" id="32_e68xj"]
+[ext_resource type="PackedScene" uid="uid://yknioo6d06ju" path="res://scenes/bullet.tscn" id="35_f17e3"]
+[ext_resource type="PackedScene" uid="uid://tjm367omco1e" path="res://scenes/bullet2.tscn" id="35_x2olw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8tegq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwavj"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nenq2"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md484"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipns3"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(768, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qclf"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(1024, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md0e3"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ra3w"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5uy6h"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4w8v"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8tegq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwavj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nenq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md484")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipns3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qclf")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md0e3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md0e3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ra3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5uy6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4w8v")
+}],
+"loop": true,
+"name": &"run",
+"speed": 25.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md0e3")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md0e3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ra3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5uy6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4w8v")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxMesh" id="BoxMesh_rwgxs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4wyf3"]
+albedo_color = Color(0.207843, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k0juu"]
+
+[sub_resource type="Environment" id="Environment_e5uuo"]
+background_mode = 2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wydro"]
+height = 3.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mcjfy"]
+size = Vector3(0.337402, 1, 0.325089)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_v4d20"]
+height = 3.0
+
+[sub_resource type="GDScript" id="GDScript_i4ail"]
+script/source = "extends Label
+
+@onready var weapon_manager = $\"..\" 
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if weapon_manager.current_weapon:
+		self.text = str(weapon_manager.current_weapon.current_ammo) + \" / \" + str(weapon_manager.current_weapon.reserve_ammo)
+"
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_rwgxs"]
+vertices = PackedVector3Array(-16.7851, 0.976235, -40.4525, -16.7851, 0.976235, 40.2975, 16.7149, 0.976235, 40.2975, 16.7149, 0.976235, -40.4525)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e5uuo"]
+albedo_color = Color(0.258824, 0.184314, 0.0431373, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_nnsk1"]
+material = SubResource("StandardMaterial3D_e5uuo")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nnsk1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xo05s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dss4m"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7t5mc"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lakw3"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pm21f"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(768, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2lf6f"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(1024, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7iits"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oo54l"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpybi"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctatt"]
+atlas = ExtResource("2_qfnet")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xgqkh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dss4m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7t5mc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lakw3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pm21f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2lf6f")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7iits")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7iits")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oo54l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpybi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctatt")
+}],
+"loop": true,
+"name": &"run",
+"speed": 25.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7iits")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7iits")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oo54l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpybi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctatt")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_e3hyu"]
+script/source = "extends RigidBody3D
+
+@export var hp : float = 300
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	$Label3D.text = \"HP: \"  + str(hp)
+	
+	
+func take_damage(amount : float):
+	hp -= amount
+	if hp <= 0:
+		self.queue_free()
+
+func take_backstab_damage(amount : float):
+	take_damage(amount * 10)
+"
+
+[sub_resource type="SystemFont" id="SystemFont_q5onr"]
+font_names = PackedStringArray("Bungee Inline")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e3hyu"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_q5onr"]
+
+[node name="world" type="Node3D"]
+
+[node name="Enemy" type="CharacterBody3D" parent="."]
+transform = Transform3D(-0.12322, 0, -0.992379, 0, 1, 0, 0.992379, 0, -0.12322, 9.68058, 1.49543, -33.41)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_71j4m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy"]
+transform = Transform3D(1.47399, 0, 0, 0, 1.65807, 0, 0, 0, 1.49296, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_8tegq")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Enemy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.179284, 1.19334, 0)
+pixel_size = 0.02
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_8tegq")
+animation = &"death"
+autoplay = "idle"
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Enemy"]
+navigation_layers = 3
+avoidance_layers = 0
+
+[node name="EnemyStateMachine" type="Node" parent="Enemy" node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_7r4gi")
+initial_state = NodePath("PatrolState")
+
+[node name="ChasingState" type="Node" parent="Enemy/EnemyStateMachine"]
+script = ExtResource("3_w7kh3")
+with_bullet = false
+
+[node name="DeadState" type="Node" parent="Enemy/EnemyStateMachine"]
+script = ExtResource("4_e3hyu")
+
+[node name="PatrolState" type="Node" parent="Enemy/EnemyStateMachine"]
+script = ExtResource("5_q5onr")
+patrol_points = Array[Vector3]([Vector3(9.681, 1.495, -33.41), Vector3(-8.391, 1.495, -33.41)])
+
+[node name="IntermediateState" type="Node" parent="Enemy/EnemyStateMachine"]
+script = ExtResource("6_jhx03")
+
+[node name="env" type="Node3D" parent="."]
+
+[node name="block" type="MeshInstance3D" parent="env"]
+transform = Transform3D(4.29724, 0, 0, 0, 4.89952, 0, 0, 0, 4.13028, 0.0374959, 2.68511, -22.1989)
+mesh = SubResource("BoxMesh_rwgxs")
+surface_material_override/0 = SubResource("StandardMaterial3D_4wyf3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="env/block"]
+collision_mask = 9
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="env/block/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1.10069, 0, 0, 0, 1, 0, -0.0505146, 0)
+shape = SubResource("BoxShape3D_k0juu")
+
+[node name="block2" type="MeshInstance3D" parent="env"]
+transform = Transform3D(1, 0, 0, 0, 14.3308, 0, 0, 0, 1, 9.89064, 7.25411, -3.66066)
+mesh = SubResource("BoxMesh_rwgxs")
+surface_material_override/0 = SubResource("StandardMaterial3D_4wyf3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="env/block2"]
+collision_mask = 9
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="env/block2/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1.10069, 0, 0, 0, 1, 0, -0.0505146, 0)
+shape = SubResource("BoxShape3D_k0juu")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_e5uuo")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(1, 0, 0, 0, 0.638889, 0.769299, 0, -0.769299, 0.638889, -1.51765, 4.92492, 1.33299)
+light_energy = 2.212
+shadow_enabled = true
+
+[node name="WeaponContainer" type="Node3D" parent="."]
+transform = Transform3D(1, -1.21652e-31, 0, -1.21652e-31, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Player2" type="CharacterBody3D" parent="." node_paths=PackedStringArray("weapon_manager") groups=["player"]]
+collision_layer = 9
+script = ExtResource("8_rup4s")
+weapon_manager = NodePath("WeaponManager")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.5, 2.08165e-12)
+shape = SubResource("CapsuleShape3D_wydro")
+
+[node name="Head" type="Node3D" parent="Player2"]
+transform = Transform3D(1, -3.48786e-16, 3.48786e-16, 3.48786e-16, 1, -3.48786e-16, -3.48786e-16, 3.48786e-16, 1, 2.08165e-12, 2.9, 2.08165e-12)
+
+[node name="Camera3D" type="Camera3D" parent="Player2/Head"]
+transform = Transform3D(1, -1.21652e-31, 0, -1.21652e-31, 1, 0, 0, 0, 1, 0, 0.145007, 0)
+
+[node name="BulletRayCast3D" type="RayCast3D" parent="Player2/Head/Camera3D"]
+transform = Transform3D(1, 3.48786e-16, -3.48786e-16, -3.48786e-16, 1, 3.48786e-16, 3.48786e-16, -3.48786e-16, 1, -2.08162e-12, -0.045007, -2.08168e-12)
+target_position = Vector3(0, 0, -1000)
+collision_mask = 3
+collide_with_areas = true
+
+[node name="PlayerInteractor" parent="Player2/Head" node_paths=PackedStringArray("player") instance=ExtResource("9_4kbfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.08165e-12, -2.9, -2.08165e-12)
+player = NodePath("../..")
+
+[node name="CollisionShape3D" parent="Player2/Head/PlayerInteractor" index="0"]
+transform = Transform3D(1.31002, -5.24217e-31, 4.07951e-23, -1.77128e-23, 4.30916, -4.07951e-23, 0, 0, 3.24403, -0.089872, 1.61307, -0.603987)
+shape = SubResource("BoxShape3D_mcjfy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.46145, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_v4d20")
+
+[node name="GroundPosition" type="Marker3D" parent="Player2"]
+
+[node name="Footstep_manager" type="Node3D" parent="Player2" node_paths=PackedStringArray("ground_pos")]
+script = ExtResource("10_f17e3")
+footstep_sounds = Array[AudioStreamMP3]([ExtResource("11_x2olw"), ExtResource("12_817gm"), ExtResource("13_ggc52"), ExtResource("14_l8ah6"), ExtResource("15_e75v4"), ExtResource("16_8u370"), ExtResource("17_rga7q")])
+footstep_inside = Array[AudioStreamMP3]([ExtResource("18_6oujy"), ExtResource("19_hi6a0"), ExtResource("20_eo1xk"), ExtResource("21_18clu"), ExtResource("22_4wdv8"), ExtResource("23_d46x8")])
+ground_pos = NodePath("../GroundPosition")
+
+[node name="PlayerHUD" parent="Player2" node_paths=PackedStringArray("player", "weapon_manager") groups=["player"] instance=ExtResource("25_x28ej")]
+player = NodePath("..")
+weapon_manager = NodePath("../WeaponManager")
+
+[node name="WeaponManager" parent="Player2" node_paths=PackedStringArray("bullet_raycast", "player", "weapon_container") instance=ExtResource("30_1jxku")]
+allow_shoot = null
+current_weapon = ExtResource("31_1dgkn")
+equipt_weapons = Array[ExtResource("32_e68xj")]([ExtResource("31_1dgkn")])
+bullet_raycast = NodePath("../Head/Camera3D/BulletRayCast3D")
+player = NodePath("..")
+weapon_container = NodePath("../../WeaponContainer")
+
+[node name="Label" type="Label" parent="Player2/WeaponManager"]
+offset_right = 40.0
+offset_bottom = 23.0
+script = SubResource("GDScript_i4ail")
+metadata/_edit_use_anchors_ = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_rwgxs")
+
+[node name="ground" type="MeshInstance3D" parent="NavigationRegion3D"]
+transform = Transform3D(17.5351, 0, 0, 0, 1.04753, 0, 0, 0, 41.2025, 0, 0, 0)
+mesh = SubResource("PlaneMesh_nnsk1")
+skeleton = NodePath("../../env")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0982461, 0)
+collision_mask = 9
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/ground/StaticBody3D"]
+transform = Transform3D(1.95493, 0, 0, 0, 1, 0, 0, 0, 1.97619, 0, 0, 0)
+shape = SubResource("BoxShape3D_nnsk1")
+
+[node name="full" parent="." instance=ExtResource("3_4wyf3")]
+transform = Transform3D(0.249991, 0, 0.968248, 0, 1, 0, -0.968248, 0, 0.249991, 0, 3.27159, -6.39732)
+collision_mask = 9
+
+[node name="Enemy2" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.37053, 1.6798, -5.13959)
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("10_q5onr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy2"]
+transform = Transform3D(1.47399, 0, 0, 0, 1.65807, 0, 0, 0, 1.49296, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_xo05s")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Enemy2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.179284, 1.19334, 0)
+pixel_size = 0.02
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_xgqkh")
+animation = &"shoot"
+autoplay = "idle"
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Enemy2"]
+navigation_layers = 3
+avoidance_layers = 0
+
+[node name="EnemyStateMachine" type="Node" parent="Enemy2" node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_7r4gi")
+initial_state = NodePath("PatrolState")
+
+[node name="ChasingState" type="Node" parent="Enemy2/EnemyStateMachine"]
+script = ExtResource("3_w7kh3")
+projectile_scene = ExtResource("11_jhx03")
+
+[node name="DeadState" type="Node" parent="Enemy2/EnemyStateMachine"]
+script = ExtResource("4_e3hyu")
+
+[node name="PatrolState" type="Node" parent="Enemy2/EnemyStateMachine"]
+script = ExtResource("5_q5onr")
+patrol_points = Array[Vector3]([Vector3(-6.37053, 1.6798, -5.13959), Vector3(0, 1.68, -4)])
+
+[node name="IntermediateState" type="Node" parent="Enemy2/EnemyStateMachine"]
+script = ExtResource("6_jhx03")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.44833, 2.02174, -11.7864)
+mass = 10.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -1, 0)
+script = SubResource("GDScript_e3hyu")
+
+[node name="Label3D" type="Label3D" parent="RigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33097, 0)
+text = "HP : 50"
+font = SubResource("SystemFont_q5onr")
+font_size = 72
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+shape = SubResource("CapsuleShape3D_e3hyu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+mesh = SubResource("CapsuleMesh_q5onr")
+
+[node name="PickUpWeapon" parent="." node_paths=PackedStringArray("weapon_manager") instance=ExtResource("12_q5onr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.79469, -17.6626)
+weapon_manager = NodePath("../Player2/WeaponManager")
+weapon_resource = ExtResource("30_4kbfs")
+
+[node name="Bullet" parent="." node_paths=PackedStringArray("weapon_manager") instance=ExtResource("35_f17e3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.77046, 3.14895, -13.5708)
+amount = 10
+related_gun_resource = ExtResource("31_1dgkn")
+weapon_manager = NodePath("../Player2/WeaponManager")
+
+[node name="Bullet2" parent="." node_paths=PackedStringArray("weapon_manager") instance=ExtResource("35_x2olw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49327, 2.85657, -13.4509)
+weapon_manager = NodePath("../Player2/WeaponManager")
+
+[editable path="Player2/Head/PlayerInteractor"]

@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://sfo4x6pdhm6o"]
+
+[ext_resource type="Script" uid="uid://cjhmv8tr7s73q" path="res://scripts/collectibles/life.gd" id="1_jotl1"]
+[ext_resource type="Texture2D" uid="uid://yfrksfiyxqt0" path="res://sprites/collectibles/Potions_3.png" id="1_vhvcv"]
+[ext_resource type="Script" uid="uid://dw6h1eknsq3ba" path="res://system/interaction/Interactable.gd" id="2_jotl1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vhvcv"]
+size = Vector3(0.217407, 0.232056, 0.127869)
+
+[node name="Health" type="Node3D"]
+script = ExtResource("1_jotl1")
+life_potion_image = ExtResource("1_vhvcv")
+
+[node name="LifePotion" type="Sprite3D" parent="."]
+
+[node name="Label3D" type="Label3D" parent="LifePotion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.201246, 0)
+visible = false
+text = "Press [E] to Pick
+"
+font_size = 24
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 32
+script = ExtResource("2_jotl1")
+metadata/_custom_type_script = "uid://dw6h1eknsq3ba"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0211792, -0.0361938, 0.0508445)
+shape = SubResource("BoxShape3D_vhvcv")
+
+[connection signal="focused" from="Interactable" to="." method="_on_interactable_focused"]
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
+[connection signal="unfocused" from="Interactable" to="." method="_on_interactable_unfocused"]

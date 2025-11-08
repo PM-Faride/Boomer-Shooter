@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="MeleeWeaponResource" load_steps=6 format=3 uid="uid://b76vv81t1qcd0"]
+
+[ext_resource type="Texture2D" uid="uid://bl3b15mw404dl" path="res://sprites/punchImg.png" id="1_j7jad"]
+[ext_resource type="Script" uid="uid://coj5aavq10e3d" path="res://system/weapon_manager/melee_weapon_resource.gd" id="1_kw4d6"]
+[ext_resource type="AudioStream" uid="uid://dv3nvb5btk5ax" path="res://system/weapon_manager/knife/cc0-swoosh.wav" id="2_f6dot"]
+[ext_resource type="AudioStream" uid="uid://dv1cr3skq30kh" path="res://sounds/punch-2-37333.mp3" id="3_daag7"]
+[ext_resource type="PackedScene" uid="uid://be0wiyexwx5x5" path="res://scenes/punch.tscn" id="5_2jmr6"]
+
+[resource]
+script = ExtResource("1_kw4d6")
+max_hit_dist = 2.3
+miss_sound = ExtResource("2_f6dot")
+name = ""
+icon = ExtResource("1_j7jad")
+ammo_icon = ExtResource("1_j7jad")
+slot = 1
+slot_priority = 1
+weapon = ExtResource("5_2jmr6")
+weapon_pos = Vector3(0, 0, 0)
+weapon_rot = Vector3(0, 0, 0)
+weapon_scale = Vector3(1, 1, 1)
+weapon_idle_anim = ""
+weapon_equipt_anim = ""
+weapon_shoot_anim = "melee"
+weapon_reload_anim = ""
+reload_sound = ExtResource("3_daag7")
+damage = 2.0
+current_ammo = inf
+magazine_capazity = inf
+reserve_ammo = inf
+max_reserve_ammo = inf
+auto_fire = true
+max_fire_rate_ms = 50
+recoil_amount = Vector3(0, 0, 0)
+snap_amount = 0.0
+return_speed = 0.0
+metadata/_custom_type_script = "uid://coj5aavq10e3d"

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="MeleeWeaponResource" load_steps=6 format=3 uid="uid://e22w0v6dqd2c"]
+
+[ext_resource type="Texture2D" uid="uid://ccey15d8qja6b" path="res://system/weapon_manager/knife/knife_model/knife-icon.PNG" id="1_5k7iu"]
+[ext_resource type="Script" uid="uid://coj5aavq10e3d" path="res://system/weapon_manager/melee_weapon_resource.gd" id="1_h1hcg"]
+[ext_resource type="AudioStream" uid="uid://dv3nvb5btk5ax" path="res://system/weapon_manager/knife/cc0-swoosh.wav" id="1_nup5k"]
+[ext_resource type="AudioStream" uid="uid://xbhkad01pykq" path="res://system/weapon_manager/knife/cc0-118792__lmbubec__1_knife_slash_a.wav" id="3_odkd8"]
+[ext_resource type="AudioStream" uid="uid://counu6xs7ni2t" path="res://system/weapon_manager/sounds/cc0-377145__nioczkus__pistol-draw-unholster.wav" id="4_w36it"]
+
+[resource]
+script = ExtResource("1_h1hcg")
+max_hit_dist = 2.3
+miss_sound = ExtResource("1_nup5k")
+name = "Knife"
+icon = ExtResource("1_5k7iu")
+slot = 3
+slot_priority = 1
+weapon_pos = Vector3(0, 0, 0)
+weapon_rot = Vector3(0, 0, 0)
+weapon_scale = Vector3(1, 1, 1)
+weapon_idle_anim = ""
+weapon_equipt_anim = ""
+weapon_shoot_anim = ""
+weapon_reload_anim = ""
+shoot_sound = ExtResource("3_odkd8")
+unholster_sound = ExtResource("4_w36it")
+damage = 10.0
+current_ammo = inf
+magazine_capazity = inf
+reserve_ammo = inf
+max_reserve_ammo = inf
+auto_fire = true
+max_fire_rate_ms = 500
+recoil_amount = Vector3(0, 0, 0)
+snap_amount = 0.0
+return_speed = 0.0
+metadata/_custom_type_script = "uid://coj5aavq10e3d"

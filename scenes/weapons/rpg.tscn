@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://bbxcauojfym2j"]
+
+[ext_resource type="Script" uid="uid://bkrrbb7aruju5" path="res://scripts/collectibles/pick_up_gun.gd" id="1_db1a1"]
+[ext_resource type="Resource" uid="uid://2i3y2r3jdftj" path="res://system/weapon_manager/weapon_resources/rpg.tres" id="2_cuvca"]
+[ext_resource type="Script" uid="uid://dw6h1eknsq3ba" path="res://system/interaction/Interactable.gd" id="3_cnqvu"]
+[ext_resource type="Texture2D" uid="uid://cob61h4n2xavh" path="res://system/weapon_manager/missile/hOJE4Z.png" id="4_gc8p1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bwrhf"]
+size = Vector3(0.315369, 0.943848, 0.517578)
+
+[node name="rpg" type="Node3D"]
+transform = Transform3D(-0.569436, 0, -0.822035, 0, 1, 0, 0.822035, 0, -0.569436, 0, 0, 0)
+script = ExtResource("1_db1a1")
+weapon_resource = ExtResource("2_cuvca")
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(0.43903, 0.555142, 0.706449, -0.898472, 0.271265, 0.345199, 0, -0.786278, 0.617873, 0, 0, 0)
+collision_layer = 32
+script = ExtResource("3_cnqvu")
+metadata/_custom_type_script = "uid://dw6h1eknsq3ba"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(0.0607922, 0.43976, 0.896056, 0.798162, 0.517642, -0.308195, -0.599368, 0.733934, -0.319531, -0.184152, -0.0301547, 0.0933545)
+shape = SubResource("BoxShape3D_bwrhf")
+
+[node name="OnFloorWeapon" type="Sprite3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+texture = ExtResource("4_gc8p1")
+
+[node name="Label3D" type="Label3D" parent="OnFloorWeapon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.521418, 0)
+visible = false
+text = "Press [E] to Pick"
+font_size = 21
+
+[connection signal="focused" from="Interactable" to="." method="_on_interactable_focused"]
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
+[connection signal="unfocused" from="Interactable" to="." method="_on_interactable_unfocused"]

@@ -1,0 +1,173 @@
+[gd_scene load_steps=22 format=3 uid="uid://bafaaxdigyfxl"]
+
+[ext_resource type="Script" uid="uid://b1mhcwx7fbahv" path="res://scripts/enemy.gd" id="1_ipns3"]
+[ext_resource type="Texture2D" uid="uid://ie1g16uw1iiu" path="res://sprites/monsters/monster_sprites.png" id="2_8qclf"]
+[ext_resource type="Script" uid="uid://b7kx3qkxdl27c" path="res://scripts/enemy_state_machine/state_machine.gd" id="3_w8i8w"]
+[ext_resource type="Script" uid="uid://ca4w73ulnea6x" path="res://scripts/enemy_state_machine/chasing_state.gd" id="4_otmr2"]
+[ext_resource type="PackedScene" uid="uid://bw3h0e6856psf" path="res://scenes/projectile.tscn" id="5_wtq4b"]
+[ext_resource type="Script" uid="uid://bgoeg5dpl6r0t" path="res://scripts/enemy_state_machine/dead_state.gd" id="6_j0cyh"]
+[ext_resource type="Script" uid="uid://cv072ttxhhpwa" path="res://scripts/enemy_state_machine/patrol_state.gd" id="7_g0wcc"]
+[ext_resource type="Script" uid="uid://81lypu83s1rk" path="res://scripts/enemy_state_machine/intermediate_state.gd" id="8_s1ycm"]
+[ext_resource type="Script" uid="uid://c1wkcbav8x2ev" path="res://scripts/enemy_state_machine/dodging_state.gd" id="9_shcg2"]
+[ext_resource type="Script" uid="uid://bvvib28nd4cs1" path="res://scripts/enemy_state_machine/idle.gd" id="10_8qclf"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ile5s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dss4m"]
+atlas = ExtResource("2_8qclf")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7t5mc"]
+atlas = ExtResource("2_8qclf")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lakw3"]
+atlas = ExtResource("2_8qclf")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pm21f"]
+atlas = ExtResource("2_8qclf")
+region = Rect2(768, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2lf6f"]
+atlas = ExtResource("2_8qclf")
+region = Rect2(1024, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7iits"]
+atlas = ExtResource("2_8qclf")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oo54l"]
+atlas = ExtResource("2_8qclf")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpybi"]
+atlas = ExtResource("2_8qclf")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctatt"]
+atlas = ExtResource("2_8qclf")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1x4g4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dss4m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7t5mc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lakw3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pm21f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2lf6f")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7iits")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7iits")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oo54l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpybi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctatt")
+}],
+"loop": true,
+"name": &"run",
+"speed": 25.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7iits")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7iits")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oo54l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpybi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctatt")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Enemy" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_ipns3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.47399, 0, 0, 0, 1.65807, 0, 0, 0, 1.49296, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_ile5s")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.179284, 1.19334, 0)
+pixel_size = 0.02
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_1x4g4")
+animation = &"run"
+autoplay = "idle"
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+navigation_layers = 3
+avoidance_layers = 0
+
+[node name="EnemyStateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state") groups=["Dodge"]]
+script = ExtResource("3_w8i8w")
+initial_state = NodePath("PatrolState")
+
+[node name="ChasingState" type="Node" parent="EnemyStateMachine"]
+script = ExtResource("4_otmr2")
+projectile_scene = ExtResource("5_wtq4b")
+
+[node name="DeadState" type="Node" parent="EnemyStateMachine"]
+script = ExtResource("6_j0cyh")
+
+[node name="PatrolState" type="Node" parent="EnemyStateMachine"]
+script = ExtResource("7_g0wcc")
+
+[node name="IntermediateState" type="Node" parent="EnemyStateMachine"]
+script = ExtResource("8_s1ycm")
+
+[node name="DodgingState" type="Node" parent="EnemyStateMachine"]
+script = ExtResource("9_shcg2")
+dodge_speed = 2.0
+
+[node name="IdleState" type="Node" parent="EnemyStateMachine"]
+script = ExtResource("10_8qclf")
+view_range = 20.0
+
+[node name="DetectPlayer" type="RayCast3D" parent="."]
+unique_name_in_owner = true
+collision_mask = 3

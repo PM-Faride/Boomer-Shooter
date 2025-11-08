@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://6chbh7rplroe"]
+
+[ext_resource type="Script" uid="uid://bkrrbb7aruju5" path="res://scripts/collectibles/pick_up_gun.gd" id="1_gno2w"]
+[ext_resource type="Resource" uid="uid://dywusitqb1uuq" path="res://system/weapon_manager/weapon_resources/grenade.tres" id="2_2ixcg"]
+[ext_resource type="Script" uid="uid://dw6h1eknsq3ba" path="res://system/interaction/Interactable.gd" id="3_oc1ks"]
+[ext_resource type="Texture2D" uid="uid://bxbovxfmykx5v" path="res://sprites/weapons/Lovepik_com-450040811- Grenade vector.png" id="4_ja31c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bwrhf"]
+size = Vector3(0.315369, 0.943848, 0.517578)
+
+[node name="grenade" type="Node3D"]
+transform = Transform3D(-4.96659e-07, 0, -1, 0, 1, 0, 1, 0, -4.96659e-07, 0, 0, 0)
+script = ExtResource("1_gno2w")
+weapon_resource = ExtResource("2_2ixcg")
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(0.42891, 0.542345, 0.690165, -0.877762, 0.265012, 0.337242, -2.91153e-08, -0.768153, 0.603631, 0, -0.119964, 0)
+collision_layer = 32
+script = ExtResource("3_oc1ks")
+metadata/_custom_type_script = "uid://dw6h1eknsq3ba"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(0.0607922, 0.43976, 0.896056, 0.798162, 0.517642, -0.308195, -0.599368, 0.733934, -0.319531, -0.184152, -0.0301547, 0.0933545)
+shape = SubResource("BoxShape3D_bwrhf")
+
+[node name="OnFloorWeapon" type="Sprite3D" parent="."]
+transform = Transform3D(0.0195178, 0, 8.88178e-16, 0, 0.0195178, 0, -8.88178e-16, 0, 0.0195178, 0, 0.0710767, 0)
+texture = ExtResource("4_ja31c")
+
+[node name="Label3D" type="Label3D" parent="OnFloorWeapon"]
+transform = Transform3D(2.21728, 0, 9.09495e-13, 0, 2.21728, 0, -4.54747e-13, 0, 4.14286, 0, 14.0437, 0)
+visible = false
+text = "Press [E] to Pick"
+font_size = 120
+
+[connection signal="focused" from="Interactable" to="." method="_on_interactable_focused"]
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
+[connection signal="unfocused" from="Interactable" to="." method="_on_interactable_unfocused"]

@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://nt53an0ceusc"]
+
+[ext_resource type="Script" uid="uid://bkrrbb7aruju5" path="res://scripts/collectibles/pick_up_gun.gd" id="1_4yhaf"]
+[ext_resource type="Script" uid="uid://dw6h1eknsq3ba" path="res://system/interaction/Interactable.gd" id="2_bwrhf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bwrhf"]
+size = Vector3(0.315369, 0.943848, 0.517578)
+
+[node name="Pickable_Weapon" type="Node3D"]
+script = ExtResource("1_4yhaf")
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(0.43903, 0.555142, 0.706449, -0.898472, 0.271265, 0.345199, 0, -0.786278, 0.617873, 0, 0, 0)
+collision_layer = 2
+script = ExtResource("2_bwrhf")
+metadata/_custom_type_script = "uid://dw6h1eknsq3ba"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(0.0607922, 0.43976, 0.896056, 0.798162, 0.517642, -0.308195, -0.599368, 0.733934, -0.319531, -0.184152, -0.0301547, 0.0933545)
+shape = SubResource("BoxShape3D_bwrhf")
+
+[node name="OnFloorWeapon" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Label3D" type="Label3D" parent="OnFloorWeapon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.521418, 0)
+visible = false
+text = "Press [E] to Pick"
+font_size = 21
+
+[connection signal="focused" from="Interactable" to="." method="_on_interactable_focused"]
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
+[connection signal="unfocused" from="Interactable" to="." method="_on_interactable_unfocused"]

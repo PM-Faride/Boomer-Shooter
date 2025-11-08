@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="ProjectileWeaponResource" load_steps=12 format=3 uid="uid://2i3y2r3jdftj"]
+
+[ext_resource type="Script" uid="uid://bonho8wr4kify" path="res://system/weapon_manager/projectile_weapon_reasource.gd" id="1_63kbl"]
+[ext_resource type="Texture2D" uid="uid://cob61h4n2xavh" path="res://system/weapon_manager/missile/hOJE4Z.png" id="1_qkpsk"]
+[ext_resource type="PackedScene" uid="uid://brjieqkjirywo" path="res://system/weapon_manager/missile/rocket.tscn" id="2_qkpsk"]
+[ext_resource type="Texture2D" uid="uid://co3v0jct46v6h" path="res://sprites/weapons/gun_sprites.png" id="4_xsvwt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
+atlas = ExtResource("4_xsvwt")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
+atlas = ExtResource("4_xsvwt")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r5pv"]
+atlas = ExtResource("4_xsvwt")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60mlk"]
+atlas = ExtResource("4_xsvwt")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4ail"]
+atlas = ExtResource("4_xsvwt")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qp4n5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fulsm")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfm1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4r5pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60mlk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4ail")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 10.0
+}]
+
+[sub_resource type="PackedScene" id="PackedScene_m7w3u"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"names": PackedStringArray("Projectile", "Node3D", "AnimatedSprite3D", "AnimatedSprite3D", "modulate", "pixel_size", "sprite_frames", "animation"),
+"node_count": 2,
+"node_paths": [NodePath(".")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 0, 0, 1073741824, 0, 3, 2, -1, 4, 4, 0, 5, 1, 6, 2, 7, 3, 0),
+"variants": [Color(1, 0, 0.401386, 1), 0.001, SubResource("SpriteFrames_qp4n5"), &"idle"],
+"version": 3
+}
+
+[resource]
+script = ExtResource("1_63kbl")
+projectile = ExtResource("2_qkpsk")
+projectile_relative_velocity = Vector3(0, 0, -15)
+projectile_relative_spawn_pos = Vector3(0, 0, -4)
+projectile_relative_spawn_rotation = Vector3(0, 0, 0)
+name = ""
+icon = ExtResource("1_qkpsk")
+ammo_icon = ExtResource("1_qkpsk")
+slot = 4
+slot_priority = 2
+weapon = SubResource("PackedScene_m7w3u")
+weapon_pos = Vector3(0, 0, 0)
+weapon_rot = Vector3(0, 0, 0)
+weapon_scale = Vector3(1, 1, 1)
+weapon_idle_anim = ""
+weapon_equipt_anim = ""
+weapon_shoot_anim = ""
+weapon_reload_anim = ""
+damage = 10.0
+current_ammo = 11.0
+magazine_capazity = 111.0
+reserve_ammo = inf
+max_reserve_ammo = inf
+auto_fire = false
+max_fire_rate_ms = 750
+recoil_amount = Vector3(0, 0, 0)
+snap_amount = 0.0
+return_speed = 0.0
+metadata/_custom_type_script = "uid://bonho8wr4kify"

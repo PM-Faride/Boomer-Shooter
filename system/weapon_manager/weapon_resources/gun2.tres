@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="WeaponResource" load_steps=7 format=3 uid="uid://cctlw4qf7xqd8"]
+
+[ext_resource type="Texture2D" uid="uid://m1afb5acekpi" path="res://sprites/weapons/colt revolver.png" id="1_6h8nc"]
+[ext_resource type="Script" uid="uid://7fyr5tbl2ib5" path="res://system/weapon_manager/weapon_resource.gd" id="1_xlj72"]
+[ext_resource type="AudioStream" uid="uid://d3vi2o7bmt2yc" path="res://system/weapon_manager/sounds/cc0-276959__gfl7__pistol-reload-sound.mp3" id="2_o1x0y"]
+[ext_resource type="PackedScene" uid="uid://d2y3dpjuti780" path="res://scenes/hand_with_weapon/gun2.tscn" id="3_rqt7k"]
+[ext_resource type="AudioStream" uid="uid://dfdllkc5h65oy" path="res://system/weapon_manager/sounds/cc0-396316__morganpurkis__meaty-gunshot.wav" id="4_pbd5n"]
+[ext_resource type="AudioStream" uid="uid://counu6xs7ni2t" path="res://system/weapon_manager/sounds/cc0-377145__nioczkus__pistol-draw-unholster.wav" id="5_lqnmu"]
+
+[resource]
+script = ExtResource("1_xlj72")
+name = "Gun2"
+icon = ExtResource("1_6h8nc")
+slot = 1
+slot_priority = 2
+weapon = ExtResource("3_rqt7k")
+weapon_pos = Vector3(0, 0, 0)
+weapon_rot = Vector3(0, 0, 0)
+weapon_scale = Vector3(1, 1, 1)
+weapon_idle_anim = "idle"
+weapon_equipt_anim = ""
+weapon_shoot_anim = "shoot"
+weapon_reload_anim = ""
+shoot_sound = ExtResource("4_pbd5n")
+reload_sound = ExtResource("2_o1x0y")
+unholster_sound = ExtResource("5_lqnmu")
+damage = 10.0
+current_ammo = inf
+magazine_capazity = inf
+reserve_ammo = inf
+max_reserve_ammo = inf
+auto_fire = false
+max_fire_rate_ms = 500
+recoil_amount = Vector3(0, 0, 0)
+snap_amount = 0.0
+return_speed = 0.0
+metadata/_custom_type_script = "uid://7fyr5tbl2ib5"

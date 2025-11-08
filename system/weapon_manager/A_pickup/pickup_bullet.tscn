@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://yknioo6d06ju"]
+
+[ext_resource type="Script" uid="uid://pst87pmy3w8v" path="res://scripts/collectibles/bullet.gd" id="1_l5glv"]
+[ext_resource type="Script" uid="uid://dw6h1eknsq3ba" path="res://system/interaction/Interactable.gd" id="1_y25gk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eoqba"]
+size = Vector3(0.239807, 0.205078, 0.156204)
+
+[node name="Bullet" type="Node3D"]
+script = ExtResource("1_l5glv")
+amount = 5
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 32
+script = ExtResource("1_y25gk")
+metadata/_custom_type_script = "uid://dw6h1eknsq3ba"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0068116, -0.0117188, 0.0681924)
+shape = SubResource("BoxShape3D_eoqba")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(0.995186, 0, 0, 0, 0.995186, 0, 0, 0, 3.99085, 0, 0, 0)
+
+[node name="Label3D" type="Label3D" parent="Sprite3D"]
+transform = Transform3D(1.00484, 0, 0, 0, 1.00484, 0, 0, 0, 0.250573, 0, -0.186691, 0)
+text = "5"
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(0.995186, 0, 0, 0, 0.995186, 0, 0, 0, 3.99085, 0, 0.214641, 0)
+visible = false
+text = "Press [E] to pick"
+font_size = 22
+
+[connection signal="focused" from="Interactable" to="." method="_on_interactable_focused"]
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
+[connection signal="unfocused" from="Interactable" to="." method="_on_interactable_unfocused"]

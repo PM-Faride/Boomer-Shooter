@@ -1,0 +1,263 @@
+[gd_scene load_steps=26 format=3 uid="uid://bhlfgy135alp4"]
+
+[ext_resource type="Texture2D" uid="uid://cwtqmif36csl4" path="res://system/weapon_manager/effect_images/kenney-black-smoke-texture-cc0.png" id="1_52shv"]
+[ext_resource type="AudioStream" uid="uid://oymlys2mdury" path="res://system/weapon_manager/sounds/cc0-737321__modusmogulus__pipe-bomb.wav" id="1_ss4gf"]
+[ext_resource type="Texture2D" uid="uid://bcy0jw1jnnlxo" path="res://system/weapon_manager/effect_images/kenney-white-smoke-texture-cc0.png" id="3_k6p1u"]
+
+[sub_resource type="GDScript" id="GDScript_0gbiy"]
+script/source = "extends Node3D
+
+@export var explosion_force : float = 15.0
+@export var max_explosion_dist : float = 3.5
+@export var explosion_damage : float = 10.0
+#@export var explosion_affected_dist : float = 10
+
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var smoke: GPUParticles3D = $Smoke
+@onready var fire: GPUParticles3D = $Fire
+@onready var audio_player: AudioStreamPlayer3D = $AudioStreamPlayer3D
+@onready var affected_area: Area3D = $AffectedArea
+
+
+#region explosion_area_variables
+var body_pos: Vector3 
+var force_div: float = 1.0
+var force_dir: Vector3
+var body_dist: float
+var force_factor: float
+var explosion_vec: Vector3
+#endregion
+
+func _ready() -> void:
+	#affected_area.get_child()
+	$AffectedArea/CollisionShape3D.shape.radius = max_explosion_dist
+	animation_player.play(\"fade_out_decal\")
+	smoke.emitting = true
+	fire.emitting = true
+	audio_player.play()
+
+	# Wait 2 physics frames for Area3D to update overlapping bodies
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	_apply_explosion_effects()
+	
+	var timer := get_tree().create_timer(5.0)
+	timer.timeout.connect(queue_free)
+
+func _apply_explosion_effects() -> void:
+	for body in affected_area.get_overlapping_bodies():
+		body_pos = body.global_position
+		
+		if body is CharacterBody3D:
+			body_pos.y += 1.0
+			force_div = 4.0
+		elif body is RigidBody3D:
+			force_div = max(0.01, body.mass)
+		
+		force_dir = global_position.direction_to(body_pos)
+		body_dist = global_position.distance_to(body_pos)
+		force_factor = 1.0 - clampf(body_dist / max_explosion_dist, 0.0, 1.0)
+		explosion_vec = lerp(0.0, explosion_force, force_factor) / force_div * force_dir
+		
+		if body is RigidBody3D:
+			body.apply_impulse(explosion_vec)
+		elif body is CharacterBody3D:
+			body.velocity += explosion_vec
+		
+		if body.has_method(\"take_damage\"):
+			body.take_damage(explosion_damage)
+		elif body.has_method(\"apply_damage\"):
+			body.apply_damage(explosion_damage)
+		elif body.has_method(\"kill\"):
+			body.kill()
+"
+
+[sub_resource type="Curve" id="Curve_f0pw8"]
+_data = [Vector2(0, 0.0509338), 0.0, 0.0, 0, 0, Vector2(0.364, 0.106112), 0.51091, 0.51091, 0, 0, Vector2(0.54, 0.315789), 1.08386, 1.08386, 0, 0, Vector2(0.652, 0.470289), 0.0, 0.0, 0, 0, Vector2(0.996, 0.0509338), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_j0pkj"]
+curve = SubResource("Curve_f0pw8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_shsxu"]
+particle_flag_rotate_y = true
+angle_min = 1.07288e-05
+angle_max = 360.0
+spread = 180.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.5
+angular_velocity_min = 8.99998
+angular_velocity_max = 11.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -0.100002
+linear_accel_max = 0.199998
+alpha_curve = SubResource("CurveTexture_j0pkj")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_bbm8i"]
+frequency = 0.0042
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_igp07"]
+in_3d_space = true
+as_normal_map = true
+bump_strength = 2.7
+noise = SubResource("FastNoiseLite_bbm8i")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xd8k8"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.2, 0.2, 0.2, 1)
+albedo_texture = ExtResource("3_k6p1u")
+normal_enabled = true
+normal_scale = 16.0
+normal_texture = SubResource("NoiseTexture2D_igp07")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_y1dud"]
+material = SubResource("StandardMaterial3D_xd8k8")
+size = Vector2(4, 4)
+
+[sub_resource type="Curve" id="Curve_qtlin"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_52shv"]
+curve = SubResource("Curve_qtlin")
+
+[sub_resource type="Gradient" id="Gradient_fewnv"]
+offsets = PackedFloat32Array(0, 0.321429)
+colors = PackedColorArray(1, 1, 0, 0.705882, 1, 0.0392157, 0.0235294, 0.705882)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_k6p1u"]
+gradient = SubResource("Gradient_fewnv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f0pw8"]
+particle_flag_rotate_y = true
+angle_min = 1.07288e-05
+angle_max = 360.0
+spread = 180.0
+initial_velocity_min = 0.35
+initial_velocity_max = 0.75
+angular_velocity_min = 8.99998
+angular_velocity_max = 11.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -0.100002
+linear_accel_max = 0.199998
+color_ramp = SubResource("GradientTexture1D_k6p1u")
+alpha_curve = SubResource("CurveTexture_52shv")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qtlin"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jdqak"]
+frequency = 0.0042
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_acc1a"]
+in_3d_space = true
+as_normal_map = true
+bump_strength = 2.7
+noise = SubResource("FastNoiseLite_jdqak")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_go14x"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("CompressedTexture2D_qtlin")
+normal_enabled = true
+normal_scale = 3.7
+normal_texture = SubResource("NoiseTexture2D_acc1a")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_j0pkj"]
+material = SubResource("StandardMaterial3D_go14x")
+size = Vector2(2, 2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0gbiy"]
+radius = 3.5
+
+[sub_resource type="Animation" id="Animation_76vs3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Decal:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_jjuik"]
+resource_name = "fade_out_decal"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Decal:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.33, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4lk42"]
+_data = {
+&"RESET": SubResource("Animation_76vs3"),
+&"fade_out_decal": SubResource("Animation_jjuik")
+}
+
+[node name="ExplosionEffect" type="Node3D"]
+script = SubResource("GDScript_0gbiy")
+max_explosion_dist = 8.0
+
+[node name="Decal" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.19209e-07, 0)
+layers = 3
+texture_albedo = ExtResource("1_52shv")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.160673, 0)
+stream = ExtResource("1_ss4gf")
+
+[node name="Smoke" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 32
+lifetime = 2.3
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_shsxu")
+draw_pass_1 = SubResource("QuadMesh_y1dud")
+
+[node name="Fire" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 12
+lifetime = 0.5
+one_shot = true
+speed_scale = 1.35
+explosiveness = 1.0
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_f0pw8")
+draw_pass_1 = SubResource("QuadMesh_j0pkj")
+
+[node name="AffectedArea" type="Area3D" parent="."]
+collision_layer = 16
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AffectedArea"]
+shape = SubResource("SphereShape3D_0gbiy")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_4lk42")
+}

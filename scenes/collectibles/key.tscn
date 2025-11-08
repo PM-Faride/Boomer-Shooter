@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://ct5kite6ev8cj"]
+
+[ext_resource type="Script" uid="uid://b4j4n5d6yqehx" path="res://scripts/key.gd" id="1_bkhle"]
+[ext_resource type="Script" uid="uid://dw6h1eknsq3ba" path="res://system/interaction/Interactable.gd" id="1_xypyu"]
+[ext_resource type="Texture2D" uid="uid://bk2os8iqfdxuf" path="res://sprites/collectibles/key_big.png" id="2_ppsmj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ppsmj"]
+size = Vector3(0.227783, 0.341736, 0.262756)
+
+[node name="Key" type="Node3D"]
+script = ExtResource("1_bkhle")
+
+[node name="KeyImage" type="Sprite3D" parent="."]
+texture = ExtResource("2_ppsmj")
+
+[node name="Label3D" type="Label3D" parent="KeyImage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.262209, 0)
+visible = false
+text = "Press [E] to pick"
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 32
+script = ExtResource("1_xypyu")
+metadata/_custom_type_script = "uid://dw6h1eknsq3ba"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00805783, 0.00224426, 0.0603172)
+shape = SubResource("BoxShape3D_ppsmj")
+
+[connection signal="focused" from="Interactable" to="." method="_on_interactable_focused"]
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
+[connection signal="unfocused" from="Interactable" to="." method="_on_interactable_unfocused"]

@@ -1,0 +1,49 @@
+[gd_scene load_steps=4 format=3 uid="uid://dkvk4kpahl0p5"]
+
+[ext_resource type="PackedScene" uid="uid://bhse7tcquix6k" path="res://system/weapon_manager/grenade/grenade.glb" id="1_albt8"]
+
+[sub_resource type="GDScript" id="GDScript_albt8"]
+script/source = "extends RigidBody3D
+
+var timer = 0.0
+var blink_timer : float = 0.0
+var blink_speed = 0.2
+
+var red_mat : StandardMaterial3D
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	red_mat = StandardMaterial3D.new()
+	red_mat.albedo_color = Color.RED
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	timer += delta
+	blink_timer += delta * blink_speed
+	blink_speed += delta
+	
+	$grenade/Sphere.set_surface_override_material(0, red_mat if int(blink_timer) % 2 != 0 else null)
+	
+	if timer > 5.0:
+		var explosion_effect := preload(\"res://scenes/effects/explosion_effect.tscn\").instantiate()
+		add_sibling(explosion_effect)
+		explosion_effect.global_position = self.global_position
+		self.queue_free()
+"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_o0i01"]
+
+[node name="Grenade" type="RigidBody3D"]
+collision_mask = 3
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp = 1.0
+script = SubResource("GDScript_albt8")
+
+[node name="grenade" parent="." instance=ExtResource("1_albt8")]
+transform = Transform3D(0.299697, 0, 0, 0, 0.299697, 0, 0, 0, 0.299697, 0.00213826, 0.0552971, -0.0317432)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.432855, 0, 0, 0, 0.606786, 0, 0, 0, 0.332576, 0.00396841, 0.102626, -0.0589124)
+shape = SubResource("SphereShape3D_o0i01")

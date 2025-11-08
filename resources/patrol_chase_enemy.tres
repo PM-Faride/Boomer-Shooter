@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemeyResource" load_steps=2 format=3 uid="uid://dve5g5h8n4ij4"]
+
+[ext_resource type="Script" uid="uid://d0t8ph0cnkwns" path="res://scripts/enemy_resource.gd" id="1_bugc0"]
+
+[resource]
+script = ExtResource("1_bugc0")
+states = {
+"ChasingState": true,
+"DodgingState": false,
+"PatrolState": true
+}
+patrol_points = [Vector3(0.75261, 1.68, 12.6644), Vector3(10, 1.68, 12.664)]
+with_bullet = false
+damage = 10.0
+health = 20.0
+attack_range = 1.0
+wait_before_melee_attack = 1.0
+metadata/_custom_type_script = "uid://d0t8ph0cnkwns"

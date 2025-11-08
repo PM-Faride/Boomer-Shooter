@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://be0wiyexwx5x5"]
+
+[ext_resource type="Texture2D" uid="uid://jj0eu3rujw42" path="res://sprites/player.png" id="1_addq4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4y6mg"]
+atlas = ExtResource("1_addq4")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0noi"]
+atlas = ExtResource("1_addq4")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hsip6"]
+atlas = ExtResource("1_addq4")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c08w4"]
+atlas = ExtResource("1_addq4")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g8qju"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4y6mg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0noi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hsip6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c08w4")
+}],
+"loop": false,
+"name": &"melee",
+"speed": 5.0
+}]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(0.595, 0, 0, 0, 0.595, 0, 0, 0, 0.595, 0, 0, -1)
+flip_h = true
+sprite_frames = SubResource("SpriteFrames_g8qju")
+animation = &"melee"
+frame = 3
+frame_progress = 1.0
+speed_scale = 1.2

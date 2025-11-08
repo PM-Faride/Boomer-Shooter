@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://2a0xeqswcr4r"]
+
+[ext_resource type="Texture2D" uid="uid://ccs6bwq1dd7x2" path="res://sprites/door.png" id="1_hpvv5"]
+[ext_resource type="Script" uid="uid://c4qyj8ty83fss" path="res://scripts/door.gd" id="1_uvdjg"]
+[ext_resource type="Script" uid="uid://dw6h1eknsq3ba" path="res://system/interaction/Interactable.gd" id="3_83dcw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hpvv5"]
+size = Vector3(1.42078, 1.86255, 0.503613)
+
+[node name="Door" type="Node3D"]
+script = ExtResource("1_uvdjg")
+
+[node name="DoorImage" type="Sprite3D" parent="."]
+transform = Transform3D(0.734326, 0, 0, 0, 0.734326, 0, 0, 0, 0.734326, 0, 0, 0)
+layers = 2
+texture = ExtResource("1_hpvv5")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015512, -0.0604689, 0.0762363)
+visible = false
+text = "Open[E]"
+font_size = 20
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 64
+script = ExtResource("3_83dcw")
+metadata/_custom_type_script = "uid://dw6h1eknsq3ba"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.160217, 0.1698, 0.19496)
+shape = SubResource("BoxShape3D_hpvv5")
+
+[connection signal="focused" from="Interactable" to="." method="_on_interactable_focused"]
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
+[connection signal="unfocused" from="Interactable" to="." method="_on_interactable_unfocused"]

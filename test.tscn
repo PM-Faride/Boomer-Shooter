@@ -1,0 +1,361 @@
+[gd_scene load_steps=57 format=3 uid="uid://bfuex15gyksrn"]
+
+[ext_resource type="Script" uid="uid://dsws0yarjbdtp" path="res://scripts/player_controller.gd" id="1_ffwl0"]
+[ext_resource type="Script" uid="uid://t3uchuo831v7" path="res://scripts/weapon/weapon_recoil.gd" id="2_yg34o"]
+[ext_resource type="Script" uid="uid://dr85mdx6wm6ev" path="res://scripts/weapon/weapon_container.gd" id="3_21gct"]
+[ext_resource type="PackedScene" uid="uid://bs08olqti1nd8" path="res://system/interaction/player_interactor.tscn" id="4_svjfs"]
+[ext_resource type="Script" uid="uid://cne7l5hcvl421" path="res://scripts/footstep_manager.gd" id="5_1f472"]
+[ext_resource type="AudioStream" uid="uid://dptryt3hkpap7" path="res://sounds/footstepoutside/of1.mp3" id="6_2kuyq"]
+[ext_resource type="AudioStream" uid="uid://dnn2oqvm5lr25" path="res://sounds/footstepoutside/of2.mp3" id="7_rlt3e"]
+[ext_resource type="AudioStream" uid="uid://t6y83dqy5c2k" path="res://sounds/footstepoutside/of3.mp3" id="8_wxlvt"]
+[ext_resource type="AudioStream" uid="uid://c54tnfpxcocmj" path="res://sounds/footstepoutside/of4.mp3" id="9_wy5de"]
+[ext_resource type="AudioStream" uid="uid://06s1s3jjpheg" path="res://sounds/footstepoutside/of5.mp3" id="10_xbr6t"]
+[ext_resource type="AudioStream" uid="uid://cwxgbnv5wphin" path="res://sounds/footstepoutside/of6.mp3" id="11_lmr7q"]
+[ext_resource type="AudioStream" uid="uid://cvjyupro55ehv" path="res://sounds/footstepoutside/of7.mp3" id="12_kvqi2"]
+[ext_resource type="AudioStream" uid="uid://nl1kf28pxixt" path="res://sounds/footstepinside/if1.mp3" id="13_cjup8"]
+[ext_resource type="AudioStream" uid="uid://clvflwxy4lwnk" path="res://sounds/footstepinside/if2.mp3" id="14_vki1i"]
+[ext_resource type="AudioStream" uid="uid://frxed03i34sm" path="res://sounds/footstepinside/if3.mp3" id="15_qegr7"]
+[ext_resource type="AudioStream" uid="uid://bguqby7iwm7qo" path="res://sounds/footstepinside/if4.mp3" id="16_t77du"]
+[ext_resource type="AudioStream" uid="uid://dudyuvix0cb48" path="res://sounds/footstepinside/if5.mp3" id="17_lw7xf"]
+[ext_resource type="AudioStream" uid="uid://ctwotpgtapgih" path="res://sounds/footstepinside/if6.mp3" id="18_033th"]
+[ext_resource type="PackedScene" uid="uid://c4o6rj2javi8l" path="res://system/weapon_manager/player_hud/player_hud.tscn" id="19_ej757"]
+[ext_resource type="PackedScene" uid="uid://uiqctgfrsfp7" path="res://scenes/fullplane.tscn" id="20_3ihbh"]
+[ext_resource type="PackedScene" uid="uid://nt53an0ceusc" path="res://system/weapon_manager/A_pickup/pickup_gun.tscn" id="21_vefa6"]
+[ext_resource type="Resource" uid="uid://cctlw4qf7xqd8" path="res://system/weapon_manager/weapon_resources/gun2.tres" id="22_4rsio"]
+[ext_resource type="PackedScene" uid="uid://sfo4x6pdhm6o" path="res://scenes/collectibles/life.tscn" id="23_fsvon"]
+[ext_resource type="PackedScene" uid="uid://yknioo6d06ju" path="res://system/weapon_manager/A_pickup/pickup_bullet.tscn" id="24_tgt5t"]
+[ext_resource type="Resource" uid="uid://cmojxtc63caqp" path="res://system/weapon_manager/weapon_resources/gun1.tres" id="25_avhts"]
+[ext_resource type="Script" uid="uid://bkrrbb7aruju5" path="res://scripts/collectibles/pick_up_gun.gd" id="26_2325l"]
+[ext_resource type="Resource" uid="uid://dywusitqb1uuq" path="res://system/weapon_manager/weapon_resources/grenade.tres" id="27_6i44o"]
+[ext_resource type="Script" uid="uid://dw6h1eknsq3ba" path="res://system/interaction/Interactable.gd" id="28_tr02u"]
+[ext_resource type="Texture2D" uid="uid://bxbovxfmykx5v" path="res://sprites/weapons/Lovepik_com-450040811- Grenade vector.png" id="29_a3ny2"]
+[ext_resource type="Resource" uid="uid://2i3y2r3jdftj" path="res://system/weapon_manager/weapon_resources/rpg.tres" id="30_i8phf"]
+[ext_resource type="Texture2D" uid="uid://cob61h4n2xavh" path="res://system/weapon_manager/missile/hOJE4Z.png" id="31_ojh8f"]
+[ext_resource type="PackedScene" uid="uid://ct5kite6ev8cj" path="res://scenes/collectibles/key.tscn" id="32_gojgw"]
+[ext_resource type="Texture2D" uid="uid://bk2os8iqfdxuf" path="res://sprites/collectibles/key_big.png" id="33_yfnvw"]
+[ext_resource type="PackedScene" uid="uid://2a0xeqswcr4r" path="res://scenes/door.tscn" id="34_k13tm"]
+[ext_resource type="Texture2D" uid="uid://ccs6bwq1dd7x2" path="res://sprites/door.png" id="35_t8wer"]
+[ext_resource type="Texture2D" uid="uid://bhup3fkolg2ql" path="res://sprites/gate.png" id="36_yjwvy"]
+[ext_resource type="Script" uid="uid://dnvpbdeqf2uls" path="res://scripts/enemy_spawner.gd" id="37_yj1vf"]
+[ext_resource type="Script" uid="uid://d0t8ph0cnkwns" path="res://scripts/enemy_resource.gd" id="38_rk3hb"]
+[ext_resource type="Resource" uid="uid://dbsdoj4sy446c" path="res://resources/dodge_enemy.tres" id="39_akds4"]
+[ext_resource type="PackedScene" uid="uid://ly8m20j0ggbu" path="res://scenes/collectibles/armor.tscn" id="40_18ypg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wydro"]
+height = 3.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mcjfy"]
+size = Vector3(0.337402, 1, 0.325089)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_v4d20"]
+height = 3.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_rwgxs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4wyf3"]
+albedo_color = Color(0.207843, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k0juu"]
+
+[sub_resource type="Environment" id="Environment_e5uuo"]
+background_mode = 2
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_rwgxs"]
+vertices = PackedVector3Array(-16.7851, 0.976235, -40.4525, -16.7851, 0.976235, 40.2975, 16.7149, 0.976235, 40.2975, 16.7149, 0.976235, -40.4525)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e5uuo"]
+albedo_color = Color(0.258824, 0.184314, 0.0431373, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_nnsk1"]
+material = SubResource("StandardMaterial3D_e5uuo")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nnsk1"]
+
+[sub_resource type="GDScript" id="GDScript_e3hyu"]
+script/source = "extends RigidBody3D
+
+@export var hp : float = 300
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	$Label3D.text = \"HP: \"  + str(hp)
+	
+	
+func take_damage(amount : float):
+	hp -= amount
+	if hp <= 0:
+		self.queue_free()
+
+func take_backstab_damage(amount : float):
+	take_damage(amount * 10)
+"
+
+[sub_resource type="SystemFont" id="SystemFont_q5onr"]
+font_names = PackedStringArray("Bungee Inline")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e3hyu"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_q5onr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bwrhf"]
+size = Vector3(0.315369, 0.943848, 0.517578)
+
+[node name="world" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00776887, 0, 0.00103688)
+
+[node name="Player" type="CharacterBody3D" parent="." groups=["player"]]
+collision_mask = 3
+script = ExtResource("1_ffwl0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.5, 2.08165e-12)
+shape = SubResource("CapsuleShape3D_wydro")
+
+[node name="Head" type="Node3D" parent="Player"]
+transform = Transform3D(1, -3.48786e-16, 3.48786e-16, 3.48786e-16, 1, -3.48786e-16, -3.48786e-16, 3.48786e-16, 1, 2.08165e-12, 2.9, 2.08165e-12)
+
+[node name="Recoil" type="Node3D" parent="Player/Head"]
+transform = Transform3D(1, -1.21652e-31, 0, -1.21652e-31, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("2_yg34o")
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head/Recoil"]
+transform = Transform3D(1, -1.21652e-31, 0, -1.21652e-31, 1, 0, 0, 0, 1, 0, 0.145007, 0)
+
+[node name="WeaponContainer" type="Node3D" parent="Player/Head/Recoil/Camera3D" groups=["weaponcontainer"]]
+transform = Transform3D(1, 3.48786e-16, -3.48786e-16, -3.48786e-16, 1, 3.48786e-16, 3.48786e-16, -3.48786e-16, 1, 0.346187, -0.194946, -0.555529)
+script = ExtResource("3_21gct")
+
+[node name="BulletRayCast3D" type="RayCast3D" parent="Player/Head/Recoil/Camera3D" groups=["bulletraycast"]]
+transform = Transform3D(1, 3.48786e-16, -3.48786e-16, -3.48786e-16, 1, 3.48786e-16, 3.48786e-16, -3.48786e-16, 1, -2.08162e-12, -0.045007, -2.08168e-12)
+target_position = Vector3(0, 0, -1000)
+collision_mask = 3
+collide_with_areas = true
+
+[node name="Label3D" type="Label3D" parent="Player/Head/Recoil/Camera3D"]
+transform = Transform3D(1, -1.21652e-31, 0, -1.21652e-31, 1, 0, 0, 0, 1, -0.016, -0.025, -1.2)
+visible = false
+text = "Open[E]"
+font_size = 16
+
+[node name="PlayerInteractor" parent="Player/Head/Recoil" node_paths=PackedStringArray("player") instance=ExtResource("4_svjfs")]
+transform = Transform3D(1, -1.21652e-31, 0, -1.21652e-31, 1, 0, 0, 0, 1, 0, -2.9, 0)
+player = NodePath("../../..")
+
+[node name="CollisionShape3D" parent="Player/Head/Recoil/PlayerInteractor" index="0"]
+transform = Transform3D(1.31002, -5.24217e-31, 4.07951e-23, -1.77128e-23, 4.30916, -4.07951e-23, 0, 0, 3.24403, -0.089872, 1.61307, -0.603987)
+visible = false
+shape = SubResource("BoxShape3D_mcjfy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.46145, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_v4d20")
+
+[node name="GroundPosition" type="Marker3D" parent="Player"]
+
+[node name="Footstep_manager" type="Node3D" parent="Player" node_paths=PackedStringArray("ground_pos")]
+script = ExtResource("5_1f472")
+footstep_sounds = Array[AudioStreamMP3]([ExtResource("6_2kuyq"), ExtResource("7_rlt3e"), ExtResource("8_wxlvt"), ExtResource("9_wy5de"), ExtResource("10_xbr6t"), ExtResource("11_lmr7q"), ExtResource("12_kvqi2")])
+footstep_inside = Array[AudioStreamMP3]([ExtResource("13_cjup8"), ExtResource("14_vki1i"), ExtResource("15_qegr7"), ExtResource("16_t77du"), ExtResource("17_lw7xf"), ExtResource("18_033th")])
+ground_pos = NodePath("../GroundPosition")
+
+[node name="PlayerHUD" parent="Player" node_paths=PackedStringArray("player") instance=ExtResource("19_ej757")]
+player = NodePath("..")
+
+[node name="env" type="Node3D" parent="."]
+
+[node name="block" type="MeshInstance3D" parent="env"]
+transform = Transform3D(4.29724, 0, 0, 0, 4.89952, 0, 0, 0, 4.13028, 0.0374959, 2.68511, -22.1989)
+mesh = SubResource("BoxMesh_rwgxs")
+surface_material_override/0 = SubResource("StandardMaterial3D_4wyf3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="env/block"]
+collision_mask = 9
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="env/block/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1.10069, 0, 0, 0, 1, 0, -0.0505146, 0)
+shape = SubResource("BoxShape3D_k0juu")
+
+[node name="block2" type="MeshInstance3D" parent="env"]
+transform = Transform3D(1, 0, 0, 0, 14.3308, 0, 0, 0, 1, 9.89064, 7.25411, -3.66066)
+mesh = SubResource("BoxMesh_rwgxs")
+surface_material_override/0 = SubResource("StandardMaterial3D_4wyf3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="env/block2"]
+collision_mask = 9
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="env/block2/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1.10069, 0, 0, 0, 1, 0, -0.0505146, 0)
+shape = SubResource("BoxShape3D_k0juu")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_e5uuo")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(1, 0, 0, 0, 0.638889, 0.769299, 0, -0.769299, 0.638889, -1.51765, 4.92492, 1.33299)
+light_energy = 2.212
+shadow_enabled = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_rwgxs")
+
+[node name="ground" type="MeshInstance3D" parent="NavigationRegion3D"]
+transform = Transform3D(17.5351, 0, 0, 0, 1.04753, 0, 0, 0, 41.2025, 0, 0, 0)
+mesh = SubResource("PlaneMesh_nnsk1")
+skeleton = NodePath("../../env")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0982461, 0)
+collision_mask = 9
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/ground/StaticBody3D"]
+transform = Transform3D(1.95493, 0, 0, 0, 1, 0, 0, 0, 1.97619, 0, -0.312998, 0)
+shape = SubResource("BoxShape3D_nnsk1")
+debug_color = Color(1, 0, 0.701961, 1)
+
+[node name="full" parent="." instance=ExtResource("20_3ihbh")]
+transform = Transform3D(0.249991, 0, 0.968248, 0, 1, 0, -0.968248, 0, 0.249991, 0, 3.27159, -6.39732)
+collision_mask = 9
+
+[node name="RigidBodyEnemy" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.44833, 2.02174, -11.7864)
+mass = 10.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -1, 0)
+script = SubResource("GDScript_e3hyu")
+
+[node name="Label3D" type="Label3D" parent="RigidBodyEnemy"]
+transform = Transform3D(2.31207, 0, 0, 0, 2.31207, 0, 0, 0, 2.31207, 0, 3.97719, 0)
+text = "HP : 50"
+font = SubResource("SystemFont_q5onr")
+font_size = 72
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBodyEnemy"]
+transform = Transform3D(2.31207, 0, 0, 0, 2.31207, 0, 0, 0, 2.31207, 0, 0.899889, 0)
+shape = SubResource("CapsuleShape3D_e3hyu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBodyEnemy"]
+transform = Transform3D(2.31207, 0, 0, 0, 2.31207, 0, 0, 0, 2.31207, 0, 0.899889, 0)
+mesh = SubResource("CapsuleMesh_q5onr")
+
+[node name="gun2" parent="." instance=ExtResource("21_vefa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.81008, -10.3532)
+weapon_resource = ExtResource("22_4rsio")
+rotation_speed = 5.0
+
+[node name="Health" parent="." instance=ExtResource("23_fsvon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.16055, 2.5094, -7.37283)
+
+[node name="Bullet" parent="." instance=ExtResource("24_tgt5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.14796, 0)
+related_gun_resource = ExtResource("25_avhts")
+
+[node name="grenade" type="Node3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 7.31276, 3.68919, 0)
+script = ExtResource("26_2325l")
+weapon_resource = ExtResource("27_6i44o")
+
+[node name="Interactable" type="Area3D" parent="grenade"]
+transform = Transform3D(0.43903, 0.555142, 0.706449, -0.898472, 0.271265, 0.345199, 0, -0.786278, 0.617873, 0, 0, 0)
+collision_layer = 2
+script = ExtResource("28_tr02u")
+metadata/_custom_type_script = "uid://dw6h1eknsq3ba"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="grenade/Interactable"]
+transform = Transform3D(0.0607922, 0.43976, 0.896056, 0.798162, 0.517642, -0.308195, -0.599368, 0.733934, -0.319531, -0.184152, -0.0301547, 0.0933545)
+shape = SubResource("BoxShape3D_bwrhf")
+
+[node name="OnFloorWeapon" type="Sprite3D" parent="grenade"]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0, 0, 0)
+texture = ExtResource("29_a3ny2")
+
+[node name="Label3D" type="Label3D" parent="grenade/OnFloorWeapon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.521418, 0)
+visible = false
+text = "Press [E] to Pick"
+font_size = 21
+
+[node name="rpg" type="Node3D" parent="."]
+transform = Transform3D(-0.569435, 0, -0.822036, 0, 1, 0, 0.822036, 0, -0.569435, 7.31276, 3.68827, 5.06565)
+script = ExtResource("26_2325l")
+weapon_resource = ExtResource("30_i8phf")
+
+[node name="Interactable" type="Area3D" parent="rpg"]
+transform = Transform3D(0.43903, 0.555142, 0.706449, -0.898472, 0.271265, 0.345199, 0, -0.786278, 0.617873, 0, 0, 0)
+collision_layer = 2
+script = ExtResource("28_tr02u")
+metadata/_custom_type_script = "uid://dw6h1eknsq3ba"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="rpg/Interactable"]
+transform = Transform3D(0.0607922, 0.43976, 0.896056, 0.798162, 0.517642, -0.308195, -0.599368, 0.733934, -0.319531, -0.184152, -0.0301547, 0.0933545)
+shape = SubResource("BoxShape3D_bwrhf")
+
+[node name="OnFloorWeapon" type="Sprite3D" parent="rpg"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+texture = ExtResource("31_ojh8f")
+
+[node name="Label3D" type="Label3D" parent="rpg/OnFloorWeapon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.521418, 0)
+visible = false
+text = "Press [E] to Pick"
+font_size = 21
+
+[node name="Key" parent="." instance=ExtResource("32_gojgw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.967675, 2.62885, 21.4578)
+key_sprite = ExtResource("33_yfnvw")
+
+[node name="Door" parent="." node_paths=PackedStringArray("related_key", "door_label") groups=["LockedDoor"] instance=ExtResource("34_k13tm")]
+transform = Transform3D(1.85969, 0, -1.37379, 0, 2.31209, 0, 1.37379, 0, 1.85969, 7.33949, 2.48348, -5.90021)
+related_key = NodePath("../Key")
+door_texture = ExtResource("35_t8wer")
+door_label = NodePath("../Player/Head/Recoil/Camera3D/Label3D")
+
+[node name="Door2" parent="." node_paths=PackedStringArray("door_label") instance=ExtResource("34_k13tm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.40858, 14.8259)
+door_texture = ExtResource("36_yjwvy")
+door_label = NodePath("../Player/Head/Recoil/Camera3D/Label3D")
+
+[node name="EnemySpawner" type="Node3D" parent="." node_paths=PackedStringArray("enemy_positions")]
+script = ExtResource("37_yj1vf")
+enemy_positions = [NodePath("../EnemyPositions/3")]
+enemy_resources = Array[ExtResource("38_rk3hb")]([ExtResource("39_akds4")])
+
+[node name="EnemyPositions" type="Node3D" parent="."]
+
+[node name="1" type="Node3D" parent="EnemyPositions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.28088, 1.68, 5.27728)
+
+[node name="2" type="Node3D" parent="EnemyPositions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.4661, 1.68, -24.646)
+
+[node name="3" type="Node3D" parent="EnemyPositions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.9941, 1.68, 33.5717)
+
+[node name="4" type="Node3D" parent="EnemyPositions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.1609, 1.68, -0.371997)
+
+[node name="5" type="Node3D" parent="EnemyPositions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8977, 1.68, 33.7828)
+
+[node name="6" type="Node3D" parent="EnemyPositions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0736, 1.68, -37.4834)
+
+[node name="7" type="Node3D" parent="EnemyPositions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8494, 1.68, -37.0907)
+
+[node name="8" type="Node3D" parent="EnemyPositions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75261, 1.68, 12.6644)
+
+[node name="Armor" parent="." instance=ExtResource("40_18ypg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.46326, 2.49274, 0)
+
+[connection signal="focused" from="grenade/Interactable" to="grenade" method="_on_interactable_focused"]
+[connection signal="interacted" from="grenade/Interactable" to="grenade" method="_on_interactable_interacted"]
+[connection signal="unfocused" from="grenade/Interactable" to="grenade" method="_on_interactable_unfocused"]
+[connection signal="focused" from="rpg/Interactable" to="rpg" method="_on_interactable_focused"]
+[connection signal="interacted" from="rpg/Interactable" to="rpg" method="_on_interactable_interacted"]
+[connection signal="unfocused" from="rpg/Interactable" to="rpg" method="_on_interactable_unfocused"]
+
+[editable path="Player/Head/Recoil/PlayerInteractor"]

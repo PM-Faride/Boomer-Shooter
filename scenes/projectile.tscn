@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://bw3h0e6856psf"]
+
+[ext_resource type="Texture2D" uid="uid://cd4n57m561hht" path="res://sprites/projectiles/Layer 1 (1).png" id="1_c8fcr"]
+[ext_resource type="Script" uid="uid://bv0ox5ayh3rfl" path="res://scripts/projectile.gd" id="1_q3m7n"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_q3m7n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kch3"]
+atlas = ExtResource("1_c8fcr")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_softn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kch3")
+}],
+"loop": true,
+"name": &"project",
+"speed": 5.0
+}]
+
+[node name="Area3D" type="Area3D"]
+collision_layer = 16
+collision_mask = 7
+script = ExtResource("1_q3m7n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_q3m7n")
+
+[node name="ProjectileSP" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0194548, 0)
+sprite_frames = SubResource("SpriteFrames_softn")
+animation = &"project"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

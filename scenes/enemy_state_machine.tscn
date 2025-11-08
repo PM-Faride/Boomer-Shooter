@@ -1,0 +1,23 @@
+[gd_scene load_steps=6 format=3 uid="uid://csh8jqcblcb23"]
+
+[ext_resource type="Script" uid="uid://b7kx3qkxdl27c" path="res://scripts/enemy_state_machine/state_machine.gd" id="1_oe4ch"]
+[ext_resource type="Script" uid="uid://ca4w73ulnea6x" path="res://scripts/enemy_state_machine/chasing_state.gd" id="2_1owdt"]
+[ext_resource type="Script" uid="uid://bgoeg5dpl6r0t" path="res://scripts/enemy_state_machine/dead_state.gd" id="3_3pgyy"]
+[ext_resource type="Script" uid="uid://cv072ttxhhpwa" path="res://scripts/enemy_state_machine/patrol_state.gd" id="4_au6pj"]
+[ext_resource type="Script" uid="uid://81lypu83s1rk" path="res://scripts/enemy_state_machine/intermediate_state.gd" id="5_yxn0v"]
+
+[node name="EnemyStateMachine" type="Node" node_paths=PackedStringArray("initial_state")]
+script = ExtResource("1_oe4ch")
+initial_state = NodePath("PatrolState")
+
+[node name="ChasingState" type="Node" parent="."]
+script = ExtResource("2_1owdt")
+
+[node name="DeadState" type="Node" parent="."]
+script = ExtResource("3_3pgyy")
+
+[node name="PatrolState" type="Node" parent="."]
+script = ExtResource("4_au6pj")
+
+[node name="IntermediateState" type="Node" parent="."]
+script = ExtResource("5_yxn0v")

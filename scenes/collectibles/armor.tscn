@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://ly8m20j0ggbu"]
+
+[ext_resource type="Script" uid="uid://dw6h1eknsq3ba" path="res://system/interaction/Interactable.gd" id="1_wqvxv"]
+[ext_resource type="Script" uid="uid://bouwjx6djiojs" path="res://scripts/collectibles/armor.gd" id="1_y53sq"]
+[ext_resource type="Texture2D" uid="uid://ct4sfvrel2bm0" path="res://sprites/collectibles/3.png" id="2_8raho"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8raho"]
+size = Vector3(0.260086, 0.298157, 0.109863)
+
+[node name="Armor" type="Node3D"]
+script = ExtResource("1_y53sq")
+armor_image = ExtResource("2_8raho")
+armor_value = 50.0
+
+[node name="Armor" type="Sprite3D" parent="."]
+
+[node name="Label3D" type="Label3D" parent="Armor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.249271, 0)
+visible = false
+text = "Press [E] to Pick"
+font_size = 24
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 32
+script = ExtResource("1_wqvxv")
+metadata/_custom_type_script = "uid://dw6h1eknsq3ba"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00640106, 0.0197449, 0.0427246)
+shape = SubResource("BoxShape3D_8raho")
+
+[connection signal="focused" from="Interactable" to="." method="_on_interactable_focused"]
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
+[connection signal="unfocused" from="Interactable" to="." method="_on_interactable_unfocused"]

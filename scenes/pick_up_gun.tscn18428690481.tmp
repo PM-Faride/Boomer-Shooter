@@ -1,0 +1,99 @@
+[gd_scene load_steps=12 format=3 uid="uid://nt53an0ceusc"]
+
+[ext_resource type="Script" uid="uid://bkrrbb7aruju5" path="res://scripts/pick_up_gun.gd" id="1_4yhaf"]
+[ext_resource type="Texture2D" uid="uid://co3v0jct46v6h" path="res://sprites/weapons/gun_sprites.png" id="1_qrwdy"]
+[ext_resource type="Script" uid="uid://dw6h1eknsq3ba" path="res://system/interaction/Interactable.gd" id="2_bwrhf"]
+[ext_resource type="Texture2D" uid="uid://m1afb5acekpi" path="res://sprites/weapons/colt revolver.png" id="3_4yhaf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
+atlas = ExtResource("1_qrwdy")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
+atlas = ExtResource("1_qrwdy")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r5pv"]
+atlas = ExtResource("1_qrwdy")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60mlk"]
+atlas = ExtResource("1_qrwdy")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4ail"]
+atlas = ExtResource("1_qrwdy")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4r5pv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fulsm")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfm1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4r5pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60mlk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4ail")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 10.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bwrhf"]
+size = Vector3(0.315369, 0.943848, 0.517578)
+
+[node name="Weapon" type="Node3D"]
+script = ExtResource("1_4yhaf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+modulate = Color(0, 1, 0.875657, 1)
+self_modulate = Color(0, 1, 0.849035, 1)
+position = Vector2(830, 506)
+scale = Vector2(0.5625, 0.5625)
+sprite_frames = SubResource("SpriteFrames_4r5pv")
+animation = &"shoot"
+autoplay = "idle"
+frame = 3
+frame_progress = 1.0
+
+[node name="PlayerHealth" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 25
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(0.43903, 0.555142, 0.706449, -0.898472, 0.271265, 0.345199, 0, -0.786278, 0.617873, 0, 0, 0)
+collision_layer = 2
+script = ExtResource("2_bwrhf")
+metadata/_custom_type_script = "uid://dw6h1eknsq3ba"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(0.0607922, 0.43976, 0.896056, 0.798162, 0.517642, -0.308195, -0.599368, 0.733934, -0.319531, -0.184152, -0.0301547, 0.0933545)
+shape = SubResource("BoxShape3D_bwrhf")
+
+[node name="OnFloorWeapon" type="Sprite3D" parent="."]
+texture = ExtResource("3_4yhaf")
+
+[node name="Label3D" type="Label3D" parent="OnFloorWeapon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.521418, 0)
+visible = false
+text = "Press [E] to Pick"
+font_size = 21
+
+[connection signal="focused" from="Interactable" to="." method="_on_interactable_focused"]
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]
+[connection signal="unfocused" from="Interactable" to="." method="_on_interactable_unfocused"]

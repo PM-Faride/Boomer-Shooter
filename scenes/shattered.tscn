@@ -1,0 +1,195 @@
+[gd_scene load_steps=18 format=3 uid="uid://brnm5y138q5mv"]
+
+[ext_resource type="Script" uid="uid://bfay4istdmnm0" path="res://scripts/shattered.gd" id="1_32p33"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u4o6o"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_aqcth"]
+_surfaces = [{
+"aabb": AABB(-0.0152027, -0.515337, -0.497598, 0.0303148, 1.03377, 0.982408),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(255, 255, 0, 0, 0, 0, 0, 0, 136, 1, 118, 254, 255, 255, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 255, 255, 170, 6, 0, 0)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_usob8"]
+resource_name = "pbroken_Plane_cell_004"
+_surfaces = [{
+"aabb": AABB(-0.0152027, -0.515337, -0.497598, 0.0303148, 1.03377, 0.982408),
+"attribute_data": PackedByteArray(0, 0, 63, 130, 149, 131, 255, 255, 0, 0, 255, 255, 96, 132, 134, 133),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"material": SubResource("StandardMaterial3D_u4o6o"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(255, 255, 0, 0, 0, 0, 5, 214, 136, 1, 118, 254, 255, 255, 5, 214, 255, 255, 0, 0, 255, 255, 5, 214, 0, 0, 255, 255, 170, 6, 5, 214, 234, 212, 40, 214, 234, 212, 40, 214, 234, 212, 40, 214, 234, 212, 40, 214)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_aqcth")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_32p33"]
+points = PackedVector3Array(-0.0150217, 0.512155, 0.48481, -0.0152027, 0.518429, -0.472115, 0.0151121, -0.515337, -0.497598, 0.0151121, -0.515337, 0.48481)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4lhxp"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_v8y8c"]
+_surfaces = [{
+"aabb": AABB(-0.0165889, -0.404142, -0.425353, 0.0284402, 0.969841, 1.02728),
+"format": 34896613377,
+"index_count": 9,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 1, 0, 0, 0, 3, 0, 1, 0, 3, 0, 4, 0),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 5,
+"vertex_data": PackedByteArray(125, 254, 129, 1, 84, 17, 0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 29, 236, 226, 19, 170, 0, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_1ifp0"]
+resource_name = "pbroken_Plane_cell_005"
+_surfaces = [{
+"aabb": AABB(-0.0165889, -0.404142, -0.425353, 0.0284402, 0.969841, 1.02728),
+"attribute_data": PackedByteArray(136, 132, 104, 133, 255, 255, 255, 255, 206, 131, 255, 255, 115, 141, 216, 124, 255, 255, 129, 124),
+"format": 34896613399,
+"index_count": 9,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 1, 0, 0, 0, 3, 0, 1, 0, 3, 0, 4, 0),
+"material": SubResource("StandardMaterial3D_4lhxp"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 5,
+"vertex_data": PackedByteArray(125, 254, 129, 1, 84, 17, 5, 214, 0, 0, 255, 255, 255, 255, 5, 214, 255, 255, 0, 0, 255, 255, 5, 214, 29, 236, 226, 19, 170, 0, 5, 214, 0, 0, 255, 255, 0, 0, 5, 214, 234, 212, 40, 214, 234, 212, 40, 214, 234, 212, 40, 214, 234, 212, 40, 214, 234, 212, 40, 214)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_v8y8c")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gadrf"]
+points = PackedVector3Array(0.0118513, -0.404142, 0.601928, -0.0165889, 0.565699, 0.601928, 0.0116815, -0.398446, -0.355869, -0.0165889, 0.565699, -0.425353, 0.0096409, -0.328859, -0.422738)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hg2sj"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_tbhqc"]
+_surfaces = [{
+"aabb": AABB(-0.013642, -0.637624, -0.606088, 0.0323401, 1.10283, 1.04086),
+"format": 34896613377,
+"index_count": 9,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 1, 0, 0, 0, 3, 0, 1, 0, 3, 0, 4, 0),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 5,
+"vertex_data": PackedByteArray(246, 11, 8, 244, 0, 0, 0, 0, 255, 255, 0, 0, 186, 249, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 153, 239, 0, 0, 250, 15, 4, 240, 255, 255, 0, 0)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_tyl3i"]
+resource_name = "pbroken_Plane_cell_001"
+_surfaces = [{
+"aabb": AABB(-0.013642, -0.637624, -0.606088, 0.0323401, 1.10283, 1.04086),
+"attribute_data": PackedByteArray(159, 134, 0, 0, 0, 0, 247, 129, 0, 0, 0, 0, 56, 141, 177, 124, 104, 132, 58, 133),
+"format": 34896613399,
+"index_count": 9,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 1, 0, 0, 0, 3, 0, 1, 0, 3, 0, 4, 0),
+"material": SubResource("StandardMaterial3D_hg2sj"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 5,
+"vertex_data": PackedByteArray(246, 11, 8, 244, 0, 0, 5, 214, 255, 255, 0, 0, 186, 249, 5, 214, 255, 255, 0, 0, 0, 0, 5, 214, 0, 0, 255, 255, 153, 239, 5, 214, 250, 15, 4, 240, 255, 255, 5, 214, 234, 212, 40, 214, 234, 212, 40, 214, 234, 212, 40, 214, 234, 212, 40, 214, 234, 212, 40, 214)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_tbhqc")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nm0tl"]
+points = PackedVector3Array(-0.0116255, 0.396333, 0.434775, 0.0186981, -0.637624, 0.409202, -0.013642, 0.465206, 0.36804, -0.012132, 0.413605, -0.606088, 0.0186981, -0.637624, -0.606088)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nhprl"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_b7i2j"]
+_surfaces = [{
+"aabb": AABB(-0.0134928, -0.485832, -0.485862, 0.0277396, 0.945949, 0.973061),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(19, 242, 235, 13, 255, 255, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 255, 255, 74, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_mvsee"]
+resource_name = "pbroken_Plane_cell_002"
+_surfaces = [{
+"aabb": AABB(-0.0134928, -0.485832, -0.485862, 0.0277396, 0.945949, 0.973061),
+"attribute_data": PackedByteArray(115, 141, 140, 124, 255, 255, 0, 0, 255, 255, 53, 124, 221, 134, 0, 0),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"material": SubResource("StandardMaterial3D_nhprl"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(19, 242, 235, 13, 255, 255, 5, 214, 0, 0, 255, 255, 0, 0, 5, 214, 0, 0, 255, 255, 74, 255, 5, 214, 255, 255, 0, 0, 0, 0, 5, 214, 234, 212, 40, 214, 234, 212, 40, 214, 234, 212, 40, 214, 234, 212, 40, 214)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_b7i2j")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fkrbm"]
+points = PackedVector3Array(0.0142469, -0.485832, -0.485862, -0.0134928, 0.460117, -0.485862, -0.0134928, 0.460117, 0.484437, 0.0127371, -0.434442, 0.487199)
+
+[node name="shat" type="Node3D"]
+script = ExtResource("1_32p33")
+INTENSITY = 5.0
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.36679)
+
+[node name="Plane_cell" type="MeshInstance3D" parent="RigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0142, -0.484233, -1.90716)
+mesh = SubResource("ArrayMesh_usob8")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0142, -0.484233, -1.90716)
+shape = SubResource("ConvexPolygonShape3D_32p33")
+
+[node name="RigidBody3D2" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.36679)
+
+[node name="Plane_cell_001" type="MeshInstance3D" parent="RigidBody3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0127231, 0.433871, -2.02428)
+mesh = SubResource("ArrayMesh_1ifp0")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0127231, 0.433871, -2.02428)
+shape = SubResource("ConvexPolygonShape3D_gadrf")
+
+[node name="RigidBody3D3" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.36679)
+
+[node name="Plane_cell_002" type="MeshInstance3D" parent="RigidBody3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0106139, -0.361946, -2.81626)
+mesh = SubResource("ArrayMesh_tyl3i")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0106139, -0.361946, -2.81626)
+shape = SubResource("ConvexPolygonShape3D_nm0tl")
+
+[node name="RigidBody3D4" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.36679)
+
+[node name="Plane_cell_003" type="MeshInstance3D" parent="RigidBody3D4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0158193, 0.539453, -2.93649)
+mesh = SubResource("ArrayMesh_mvsee")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0158193, 0.539453, -2.93649)
+shape = SubResource("ConvexPolygonShape3D_fkrbm")

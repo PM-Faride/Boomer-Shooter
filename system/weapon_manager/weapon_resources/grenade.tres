@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="ProjectileWeaponResource" load_steps=5 format=3 uid="uid://dywusitqb1uuq"]
+
+[ext_resource type="Texture2D" uid="uid://bxbovxfmykx5v" path="res://sprites/weapons/Lovepik_com-450040811- Grenade vector.png" id="1_0lk32"]
+[ext_resource type="Script" uid="uid://bonho8wr4kify" path="res://system/weapon_manager/projectile_weapon_reasource.gd" id="1_1cwol"]
+[ext_resource type="PackedScene" uid="uid://dkvk4kpahl0p5" path="res://system/weapon_manager/grenade/grenade.tscn" id="2_qlbow"]
+[ext_resource type="PackedScene" uid="uid://cnvy6p6f4phng" path="res://scenes/hand_with_weapon/grenade_sprite.tscn" id="4_qlbow"]
+
+[resource]
+script = ExtResource("1_1cwol")
+projectile = ExtResource("2_qlbow")
+projectile_relative_velocity = Vector3(0, 0, -15)
+projectile_relative_spawn_pos = Vector3(0, 0, -3)
+projectile_relative_spawn_rotation = Vector3(0, 0, 0)
+name = ""
+icon = ExtResource("1_0lk32")
+ammo_icon = ExtResource("1_0lk32")
+slot = 4
+slot_priority = 1
+weapon = ExtResource("4_qlbow")
+weapon_pos = Vector3(0, 0, 0)
+weapon_rot = Vector3(0, 0, 0)
+weapon_scale = Vector3(1, 1, 1)
+weapon_idle_anim = ""
+weapon_equipt_anim = ""
+weapon_shoot_anim = ""
+weapon_reload_anim = ""
+damage = 10.0
+current_ammo = 5.0
+magazine_capazity = 5.0
+reserve_ammo = 0.0
+max_reserve_ammo = 0.0
+auto_fire = false
+max_fire_rate_ms = 800
+recoil_amount = Vector3(0, 0, 0)
+snap_amount = 0.0
+return_speed = 0.0
+metadata/_custom_type_script = "uid://bonho8wr4kify"

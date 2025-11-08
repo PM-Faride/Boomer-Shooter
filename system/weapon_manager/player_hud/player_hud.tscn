@@ -1,0 +1,171 @@
+[gd_scene load_steps=13 format=3 uid="uid://c4o6rj2javi8l"]
+
+[ext_resource type="Script" uid="uid://b3jte753o6tnk" path="res://system/weapon_manager/player_hud/player_hud.gd" id="1_dr7xm"]
+[ext_resource type="Texture2D" uid="uid://bakuq1tbab8aq" path="res://system/weapon_manager/player_hud/crosshair/crosshair-dot.svg" id="2_dx1wn"]
+[ext_resource type="PackedScene" uid="uid://ced87gi7prwv2" path="res://system/weapon_manager/player_hud/weapon_select_layout.tscn" id="2_k0f7o"]
+[ext_resource type="Texture2D" uid="uid://bvqtowm46o7pm" path="res://system/weapon_manager/player_hud/crosshair/crosshair-left-outline.svg" id="3_k0f7o"]
+[ext_resource type="Shader" uid="uid://bih74fyxs86kw" path="res://system/weapon_manager/player_hud/crosshair.gdshader" id="4_dx1wn"]
+[ext_resource type="Texture2D" uid="uid://dbses7rngmsrv" path="res://system/weapon_manager/player_hud/crosshair/crosshair-left-side.svg" id="4_x42jn"]
+[ext_resource type="Texture2D" uid="uid://bi81tjrjhl2iw" path="res://system/weapon_manager/player_hud/crosshair/crosshair-right-outline.svg" id="5_44exn"]
+[ext_resource type="Texture2D" uid="uid://y1q1cpm0r72d" path="res://system/weapon_manager/player_hud/crosshair/crosshair-right-side.svg" id="6_ir71l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k0f7o"]
+shader = ExtResource("4_dx1wn")
+shader_parameter/filled_percent = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dx1wn"]
+shader = ExtResource("4_dx1wn")
+shader_parameter/filled_percent = 1.0
+
+[sub_resource type="GDScript" id="GDScript_k0f7o"]
+script/source = "extends Label
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	self.text = \"Speed:  \" + str($\"../..\".player.velocity.length()).left(5) + \"m/s\"
+"
+
+[sub_resource type="GDScript" id="GDScript_dx1wn"]
+script/source = "extends Label
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	self.text = \"FPS: \" + str(Engine.get_frames_per_second())
+"
+
+[node name="PlayerHUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_dr7xm")
+weapon_select_layout = ExtResource("2_k0f7o")
+
+[node name="WeaponSwitchMenu" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 130.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="1" type="VBoxContainer" parent="WeaponSwitchMenu"]
+layout_mode = 2
+
+[node name="2" type="VBoxContainer" parent="WeaponSwitchMenu"]
+layout_mode = 2
+
+[node name="3" type="VBoxContainer" parent="WeaponSwitchMenu"]
+layout_mode = 2
+
+[node name="4" type="VBoxContainer" parent="WeaponSwitchMenu"]
+layout_mode = 2
+
+[node name="5" type="VBoxContainer" parent="WeaponSwitchMenu"]
+layout_mode = 2
+
+[node name="6" type="VBoxContainer" parent="WeaponSwitchMenu"]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dot" type="TextureRect" parent="CenterContainer"]
+layout_mode = 2
+texture = ExtResource("2_dx1wn")
+
+[node name="HealthBatOutline" type="TextureRect" parent="CenterContainer"]
+layout_mode = 2
+texture = ExtResource("3_k0f7o")
+
+[node name="HealthBar" type="TextureRect" parent="CenterContainer"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_k0f7o")
+layout_mode = 2
+texture = ExtResource("4_x42jn")
+
+[node name="AmmoBarOutline" type="TextureRect" parent="CenterContainer"]
+layout_mode = 2
+texture = ExtResource("5_44exn")
+
+[node name="AmmoBar" type="TextureRect" parent="CenterContainer"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_dx1wn")
+layout_mode = 2
+texture = ExtResource("6_ir71l")
+
+[node name="DebugInfo" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Speed" type="Label" parent="DebugInfo"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = 12.0
+offset_right = -23.0
+offset_bottom = 61.0
+grow_horizontal = 0
+text = "Speed: 0 mph
+"
+script = SubResource("GDScript_k0f7o")
+
+[node name="FPS" type="Label" parent="DebugInfo"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -77.0
+offset_top = 45.0
+offset_right = -23.0
+offset_bottom = 94.0
+grow_horizontal = 0
+text = "FPS: 60
+"
+script = SubResource("GDScript_dx1wn")
+
+[node name="Health" type="Label" parent="DebugInfo"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_top = 25.0
+offset_right = 105.0
+offset_bottom = 74.0
+text = "Health: 100"
+
+[node name="Ammo" type="Label" parent="DebugInfo"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_right = 105.0
+offset_bottom = 49.0
+text = "ammo: 100"
+
+[node name="Armor" type="Label" parent="DebugInfo"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1148.0
+offset_top = 58.0
+offset_right = -1043.0
+offset_bottom = 107.0
+grow_horizontal = 0
+text = "Armor: 0"
